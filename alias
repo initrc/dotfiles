@@ -37,3 +37,4 @@ alias gwr='git worktree remove'
 
 # android
 alias ss='adb exec-out screencap -p > ~/Desktop/screenshot-"$( date +%Y.%m.%d-%H.%M.%S )".png'
+alias adbl='adb logcat | grep'
