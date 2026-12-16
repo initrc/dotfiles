@@ -7,15 +7,25 @@ function dot-sys-dep() { # install system dependencies
         xcode-select --install
         echo-result "Install Xcode command line tools"
         echo-todo "Install Homebrew from https://brew.sh"
+        echo-todo "Install Homebrew packages"
+        echo-todo "E.g., brew install --cask android-platform-tools"
     else
         sudo apt install ripgrep nodejs
         echo-result "Install nvim dependencies"
-        sudo apt install build-essential aria2 htop fastfetch ruby xclip zsh
+        sudo apt install build-essential aria2 htop fastfetch ruby zsh
         echo-result "Install basic dependencies"
     fi
 }
 
 function dot-zsh-config() { # configure zsh
+    if [ "$(uname)" = "Darwin" ]; then
+        brew install fzf zoxide
+        brew install --cask font-victor-mono-nerd-font
+    else
+        sudo apt install fzf zoxide
+        echo-todo "Install nerd fonts from https://www.nerdfonts.com/font-downloads"
+        echo-todo "E.g., https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/VictorMono.zip"
+    fi
     link . zshrc
     link . zsh-prompt.zsh
     link . alias
@@ -24,17 +34,16 @@ function dot-zsh-config() { # configure zsh
 
 function dot-nvim-install() { # install nvim
     if [ "$(uname)" = "Darwin" ]; then
-        brew install neovim
+        brew install neovim ripgrep fd tree-sitter-cli node pandoc
     else
-        sudo apt install neovim
+        sudo apt install build-essential unzip wl-clipboard
+        sudo apt install neovim ripgrep fd-find tree-sitter-cli nodejs npm pandoc
     fi
-    echo-todo "Install nerd fonts from https://www.nerdfonts.com/font-downloads"
-    echo-todo "E.g., https://github.com/ryanoasis/nerd-fonts/releases/download/v3.2.1/JetBrainsMono.zip"
 }
 
 function dot-nvim-config() { # configure nvim
-    clone-or-pull git@github.com:initrc/astronvim-template.git $HOME/.config/nvim
-    echo-result "Install AstroNvim user config"
+    git clone https://github.com/initrc/kickstart.nvim.git "${XDG_CONFIG_HOME:-$HOME/.config}"/nvim
+    echo-result "Install kickstart.nvim user config"
     safe-append $HOME/.zshrc "export EDITOR=\"nvim\""
     safe-append $HOME/.zshrc "export VISUAL=\"nvim\""
     echo-result "Set nvim as the default editor"
